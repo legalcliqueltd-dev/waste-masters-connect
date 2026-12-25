@@ -26,6 +26,8 @@ export default {
 				sans: ['var(--font-body)'],
 				display: ['var(--font-display)'],
 				mono: ['var(--font-mono)'],
+				/* Seasonal greeting only. Loaded on demand by SeasonalHead. */
+				script: ['"Kaushan Script"', 'cursive'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

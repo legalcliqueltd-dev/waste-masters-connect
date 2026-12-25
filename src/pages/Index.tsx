@@ -6,6 +6,7 @@ import {
   ArrowRight, ArrowUpRight, Phone, Star, MapPin,
 } from "lucide-react";
 import Hero from "@/components/Hero";
+import SeasonalGreeting from "@/components/seasonal/SeasonalGreeting";
 import Testimonials from "@/components/Testimonials";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -91,6 +92,9 @@ const Index = () => {
   return (
     <>
       <Hero />
+
+      {/* Christmas / New Year greeting. Appears and leaves on its own dates. */}
+      <SeasonalGreeting />
 
       {/* ═══ SERVICES ═══ */}
       <section className="py-section" id="services" aria-labelledby="services-heading">

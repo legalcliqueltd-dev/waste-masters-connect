@@ -4,6 +4,26 @@ import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/waste-masters-logo-trimmed.png";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useSeason } from "@/hooks/use-season";
+import { SantaHat, Sparkle } from "./seasonal/Ornaments";
+
+/* A Santa hat on the emblem at Christmas, a gold sparkle at New Year.
+   Positions are fractions of the logo, so they hold at every size. */
+const LogoAccent = () => {
+  const season = useSeason();
+  if (season === "christmas") {
+    return <SantaHat className="pointer-events-none absolute left-[49%] top-[-30%] w-[30%] rotate-[18deg]" />;
+  }
+  if (season === "newyear") {
+    return (
+      <>
+        <Sparkle className="pointer-events-none absolute left-[64%] top-[-12%] w-[15%] text-[#E8B54A]" />
+        <Sparkle className="pointer-events-none absolute left-[77%] top-[6%] w-[7%] text-[#E8B54A]/80" />
+      </>
+    );
+  }
+  return null;
+};
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -46,13 +66,16 @@ const Navbar = () => {
           className="flex shrink-0 items-center"
           aria-label="Waste Masters Limited, home"
         >
-          <img
-            src={logo}
-            alt="Waste Masters Limited"
-            className="h-10 w-auto transition-transform duration-300 ease-out-expo hover:scale-[1.04] md:h-[3.25rem]"
-            width={847}
-            height={541}
-          />
+          <span className="relative block transition-transform duration-300 ease-out-expo hover:scale-[1.04]">
+            <img
+              src={logo}
+              alt="Waste Masters Limited"
+              className="h-10 w-auto md:h-[3.25rem]"
+              width={847}
+              height={541}
+            />
+            <LogoAccent />
+          </span>
         </Link>
 
         <nav

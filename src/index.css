@@ -353,3 +353,38 @@
     box-shadow: inset 0 0 0 1px hsl(209 45% 18% / 0.1);
   }
 }
+
+/* ── Seasonal sky: snowfall at Christmas, confetti at New Year ──
+   Rendered by components/seasonal/SeasonalSky, hidden under reduced motion. */
+@layer utilities {
+  .season-fall {
+    animation-name: season-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .season-sway {
+    animation-name: season-sway;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  .season-spin {
+    animation-name: season-spin;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes season-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 54rem, 0); }
+}
+@keyframes season-sway {
+  from { transform: translateX(calc(var(--sway, 10px) * -1)); }
+  to   { transform: translateX(var(--sway, 10px)); }
+}
+@keyframes season-spin {
+  from { transform: rotate(0deg) rotateY(0deg); }
+  to   { transform: rotate(360deg) rotateY(360deg); }
+}

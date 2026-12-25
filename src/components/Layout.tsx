@@ -4,6 +4,8 @@ import Navbar from "./Navbar";
 import TopBar from "./TopBar";
 import Footer from "./Footer";
 import FloatingButtons from "./FloatingButtons";
+import SeasonalHead from "./seasonal/SeasonalHead";
+import SeasonBanner from "./seasonal/SeasonBanner";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
@@ -20,6 +22,8 @@ const Layout = ({ children }: { children: ReactNode }) => {
       >
         Skip to main content
       </a>
+      <SeasonalHead />
+      <SeasonBanner />
       <TopBar />
       <Navbar />
       <main id="main-content" className="flex-1" role="main">

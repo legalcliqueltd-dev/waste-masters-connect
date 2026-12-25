@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, ArrowRight, Star, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import DispatchRail from "./DispatchRail";
+import SeasonalSky from "./seasonal/SeasonalSky";
 
 import fleet0086 from "@/assets/fleet-0086.jpg";
 import fleet0089 from "@/assets/fleet-0089.jpg";
@@ -79,6 +80,9 @@ const Hero = () => {
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-brand-navy-deep via-brand-navy-deep/60 to-transparent"
       />
+
+      {/* Snow at Christmas, confetti at New Year. Renders nothing otherwise. */}
+      <SeasonalSky />
 
       <div className="container relative mx-auto flex flex-1 items-center py-16 md:py-20">
         <div className="max-w-[42rem]">

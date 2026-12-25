@@ -3,6 +3,22 @@ import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/waste-masters-logo-trimmed.png";
+import { useNow, useSeason } from "@/hooks/use-season";
+import { greetingYear } from "@/lib/season";
+
+const SeasonGreetingText = ({ season }: { season: "christmas" | "newyear" }) => {
+  const year = greetingYear(useNow());
+  return season === "christmas" ? (
+    <p className="text-[#ffd76a]/90">Merry Christmas and a prosperous {year}</p>
+  ) : (
+    <p className="text-[#E8B54A]">Happy New Year {year} from the whole team</p>
+  );
+};
+
+const SeasonGreetingLine = () => {
+  const season = useSeason();
+  return season ? <SeasonGreetingText season={season} /> : null;
+};
 
 const serviceLinks = [
   { label: "House clearance", path: "/services#house-clearance" },
@@ -178,6 +194,7 @@ const Footer = () => (
     <div className="border-t border-white/10 pb-[4.25rem] sm:pb-0">
       <div className="container mx-auto flex flex-col items-center justify-between gap-3 py-6 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/40 md:flex-row">
         <p>&copy; {new Date().getFullYear()} Waste Masters Limited</p>
+        <SeasonGreetingLine />
         <p>Licensed waste carrier · Insured · 90% landfill diversion</p>
       </div>
     </div>
